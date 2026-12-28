@@ -11,9 +11,11 @@ export const formatPlainDateISOString = ({
   localeCatalog?: Locale;
 }) => {
   const plainDate = Temporal.PlainDate.from(date);
+  const localDate = new Date(2000, plainDate.month - 1, plainDate.day);
+  localDate.setFullYear(plainDate.year);
 
   return format(
-    new Date(plainDate.year, plainDate.month - 1, plainDate.day),
+    localDate,
     dateFormat,
     { locale: localeCatalog },
   );
